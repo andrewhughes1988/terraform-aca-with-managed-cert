@@ -56,25 +56,10 @@ resource "cloudflare_record" "app_cname" {
   proxied = false
 }
 
-# 3. Create the managed certificate in the environment (awaits DNS verification)
-resource "azurerm_container_app_environment_managed_certificate" "cert" {
-  name                         = "${var.container_app_name}-cert"
-  container_app_environment_id = module.container_app.environment_id
-  subject_name                 = var.custom_domain
-  domain_control_validation    = "CNAME"
-
-  depends_on = [
-    cloudflare_record.azure_verify,
-    cloudflare_record.app_cname
-  ]
-}
-
-# 4. Bind the custom domain and the managed certificate to the Container App
+# 3. Bind the custom domain to the Container App (Azure automatically creates and binds the managed certificate)
 resource "azurerm_container_app_custom_domain" "domain_binding" {
-  container_app_id                         = module.container_app.container_app_id
-  name                                     = var.custom_domain
-  container_app_environment_certificate_id = azurerm_container_app_environment_managed_certificate.cert.id
-  certificate_binding_type                 = "SniEnabled"
+  container_app_id = module.container_app.container_app_id
+  name             = var.custom_domain
 
   lifecycle {
     ignore_changes = [
@@ -82,5 +67,10 @@ resource "azurerm_container_app_custom_domain" "domain_binding" {
       container_app_environment_certificate_id
     ]
   }
+
+  depends_on = [
+    cloudflare_record.azure_verify,
+    cloudflare_record.app_cname
+  ]
 }
 
