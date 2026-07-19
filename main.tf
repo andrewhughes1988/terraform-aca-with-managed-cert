@@ -58,6 +58,7 @@ resource "cloudflare_record" "app_cname" {
 
 # 3. Create the managed certificate in the environment (awaits DNS verification)
 resource "azurerm_container_app_environment_managed_certificate" "cert" {
+  name                         = "${var.container_app_name}-cert"
   container_app_environment_id = module.container_app.environment_id
   subject_name                 = var.custom_domain
   domain_control_validation    = "CNAME"
