@@ -5,6 +5,7 @@ resource "azurerm_container_app_environment" "environment" {
   log_analytics_workspace_id     = var.log_analytics_workspace_id
   logs_destination               = "log-analytics"
   tags                           = var.tags
+
 }
 
 resource "azurerm_container_app" "container_app" {
@@ -13,12 +14,12 @@ resource "azurerm_container_app" "container_app" {
   container_app_environment_id = azurerm_container_app_environment.environment.id
   revision_mode                = "Single"
   tags                         = var.tags
-
+  
   ingress {
     allow_insecure_connections = false
     external_enabled           = var.external_enabled
     target_port                = var.target_port
-    transport                  = "http"
+    transport                  = var.transport_method
 
     traffic_weight {
       latest_revision = true

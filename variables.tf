@@ -93,3 +93,9 @@ variable "custom_domain" {
   description = "The full custom domain FQDN (e.g. speedtest.yourdomain.com)"
 }
 
+
+variable "transport_method" {
+  type        = string
+  description = "Ingress transport method: auto, http, http2, tcp"
+  default     = "auto"
+}
