@@ -18,7 +18,7 @@ resource "azurerm_container_app" "container_app" {
     allow_insecure_connections = false
     external_enabled           = var.external_enabled
     target_port                = var.target_port
-    transport                  = "auto"
+    transport                  = "http"
 
     traffic_weight {
       latest_revision = true
