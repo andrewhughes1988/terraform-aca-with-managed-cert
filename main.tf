@@ -26,6 +26,7 @@ module "container_app" {
   registry_password          = var.registry_password
   alert_email                = var.alert_email
   tags                       = var.tags
+  transport_method           = var.transport_method
 }
 
 module "network" {

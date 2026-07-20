@@ -82,3 +82,9 @@ variable "tags" {
   description = "Resource tags"
   default     = {}
 }
+
+variable "transport_method" {
+  type        = string
+  description = "Ingress transport method: auto, http, http2, tcp"
+  default     = "auto"
+}
